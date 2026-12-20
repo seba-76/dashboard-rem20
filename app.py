@@ -12,7 +12,7 @@ MESES = {1: "Ene", 2: "Feb", 3: "Mar", 4: "Abr", 5: "May", 6: "Jun",
 # cargar CSV limpio en cache y clasificar camas """
 @st.cache_data
 def cargar_datos():
-    df = pd.read_csv("rem20_limpio.csv")
+    df = pd.read_csv("rem20_limpio.zip", compression="zip")
     df[["PERIODO", "MES"]] = df[["PERIODO", "MES"]].apply(pd.to_numeric, errors="coerce").astype("Int64")
     claves = ("larga estad", "mediana estad", "psiquiatr", "forense", "crónic", "cronic")
     df["TIPO_CAMA"] = df["AREA_FUNCIONAL"].apply(
